@@ -1,0 +1,403 @@
+:root {
+  --bg: #04040a;
+  --panel: #0f1120;
+  --muted: #9aa4bf;
+  --accent1: #00f0ff;
+  --accent2: #a24bff;
+  --text: #eaf0ff;
+  --select-bg: rgba(255, 255, 255, 0.03);
+}
+
+/* Light mode variables (applied when body.light) */
+body.light {
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --muted: #525861;
+  --text: #071032;
+  --select-bg: #ffffff;
+  --accent1: #2563eb;
+  --accent2: #fb923c;
+}
+
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', Inter, system-ui, Arial;
+  background: radial-gradient(1200px 400px at 10% 20%, rgba(80, 110, 173, 0.03), transparent),
+    radial-gradient(900px 300px at 90% 80%, rgba(160, 76, 249, 0.03), transparent),
+    var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--accent1);
+  font-family: 'Orbitron', sans-serif
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center
+}
+.auth-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.auth-buttons button {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #021;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.auth-buttons button:hover {
+  opacity: 0.9;
+}
+
+
+.controls select {
+  background: var(--select-bg);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  min-width: 180px;
+  appearance: none
+}
+
+.controls select option {
+  color: var(--text);
+  background: var(--panel)
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted)
+}
+
+#micBtn,
+#themeBtn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text)
+}
+
+.icon {
+  font-size: 16px
+}
+
+/* Main */
+.main {
+  display: flex;
+  gap: 18px;
+  padding: 24px
+}
+
+.chat-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 72vh;
+  max-height: 78vh
+}
+
+.side {
+  width: 320px
+}
+
+/* Messages */
+.messages {
+  flex: 1;
+  overflow: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 12px;
+  background-color: rgba(41, 119, 215, 0.808);
+  background-size: 50px 50px;
+  animation: moveGrid 10s linear infinite;
+  box-shadow: 0 12px 40px rgba(2, 6, 20, 0.7);
+}
+
+@keyframes moveGrid {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+
+.msg {
+  max-width: 78%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  display: inline-block;
+  line-height: 1.4;
+  font-size: 14px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  overflow-wrap: break-word
+}
+
+.msg.bot {
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.08), rgba(162, 75, 255, 0.06));
+  color: var(--text);
+  align-self: flex-start;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5)
+}
+
+.msg.user {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #021;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3)
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px
+}
+
+/* typing */
+.typing {
+  padding: 6px 10px;
+  color: var(--muted);
+  text-align: left;
+  margin: 6px 0
+}
+
+.typing .dot {
+  animation: blink 1s infinite steps(1);
+  margin-left: 2px
+}
+
+.typing .dot:nth-child(2) {
+  animation-delay: 0.15s
+}
+
+.typing .dot:nth-child(3) {
+  animation-delay: 0.3s
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.15
+  }
+}
+
+/* composer */
+.composer {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  margin-top: 10px
+}
+
+.composer input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text)
+}
+
+.composer button {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #021;
+  font-weight: 600
+}
+
+/* Panels */
+.panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  padding: 14px;
+  border-radius: 12px;
+  color: inherit;
+  margin-bottom: 12px
+}
+
+.panel h3 {
+  margin: 0 0 8px 0
+}
+
+.quick {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  margin: 6px 0;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer
+}
+
+.quick:hover {
+  background: rgba(255, 255, 255, 0.02)
+}
+
+.panel.small {
+  font-size: 13px
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px
+}
+
+/* footer */
+.footer {
+  padding: 18px;
+  text-align: center;
+  color: var(--muted)
+}
+
+/* small screens */
+
+@media (max-width: 768px) {
+  header {
+    position: sticky;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .nav-links a {
+    font-size: 0.95rem;
+    padding: 6px 10px;
+    display: inline-block;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+  body {
+  font-family: 'Arial', sans-serif;
+  background: #f0f2f5;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+}
+
+#chatPanel {
+  position: relative;
+}
+
+/* Welcome box inside chat panel */
+#welcome-container {
+  position: absolute;
+  top: 50%;
+  left: 35%;
+  transform: translate(-45%, -50%); /* slightly left from center */
+  text-align: left; /* inner content aligned like chat messages */
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  color: white;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+  animation: glow 2s infinite alternate;
+  z-index: 10;
+  width: 90%; /* fits nicely inside chat panel */
+  max-width: 350px;
+}
+
+/* Welcome heading */
+#welcome-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+/* Welcome paragraph */
+#welcome-container p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+/* Glow animation */
+@keyframes glow {
+  0% { box-shadow: 0 0 10px #fff, 0 0 20px #6a11cb, 0 0 30px #2575fc; }
+  100% { box-shadow: 0 0 20px #fff, 0 0 40px #6a11cb, 0 0 60px #2575fc; }
+}
+
+/* Full-page moving gradient grid */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(45deg, rgba(180, 58, 201, 0.05) 25%, transparent 25%, transparent 50%, rgba(95, 137, 230, 0.05) 50%, rgba(85, 76, 219, 0.05) 75%, transparent 75%, transparent),
+    linear-gradient(-45deg, rgba(166, 90, 247, 0.05) 25%, transparent 25%, transparent 50%, rgba(128, 79, 179, 0.05) 50%, rgba(123, 48, 204, 0.05) 75%, transparent 75%, transparent);
+  background-size: 50px 50px;
+  animation: moveGrid 15s linear infinite;
+  z-index: -1; /* behind all content */
+}
+
+@keyframes moveGrid {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 100px 100px, 100px 100px; }
+}

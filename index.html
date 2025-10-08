@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TalkBot — Tone-Aware Multilingual Chat</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">🤖 <span>TalkBot</span></div>
+
+      <div class="controls">
+        <select id="langSelect" title="Select chat language"></select>
+
+        <select id="voiceSelect" title="Choose voice (browser voices)"></select>
+
+        <label class="toggle">
+          <input id="voiceEnabled" type="checkbox" />
+          <span>Voice</span>
+        </label>
+
+        <button id="micBtn" title="Toggle microphone" class="icon">🎤</button>
+        <button id="themeBtn" title="Toggle theme" class="icon">🌙</button>
+      </div>
+      
+      <div class="auth-buttons">
+  <button id="signupBtn">Signup</button>
+  <button id="loginBtn">Login</button>
+</div>
+
+
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Welcome Heading -->
+  <div id="welcome-container">
+    <h1>Welcome to TalkBot!</h1>
+    <p>Your AI assistant is ready to chat.</p>
+  </div>
+
+      <section class="chat-panel" id="chatPanel">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="typing" class="typing" hidden>TalkBot is typing<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></div>
+
+        <form id="chatForm" class="composer" autocomplete="off">
+          <input id="inputMsg" type="text" placeholder="Type your message or ask something..." />
+          <button type="submit" id="sendBtn">Send</button>
+        </form>
+      </section>
+
+      <aside class="side">
+        <div class="panel">
+          <h3>Quick prompts</h3>
+          <button class="quick" data-q="Hello">Say hi</button>
+          <button class="quick" data-q="Tell me a professional introduction about yourself.">Pro intro</button>
+          <button class="quick" data-q="Tell me a casual introduction about yourself.">Casual intro</button>
+          
+          <hr/>
+          <h4>Voice & Language</h4>
+          <p class="muted">Choose language and voice, enable voice, press mic to speak. Tone adapts to how you speak or write.</p>
+        </div>
+
+        <div class="panel small">
+          <h3>About</h3>
+          <p class="muted">This TalkBot is frontend-only and matches tone: professional vs casual. It uses browser speech APIs and local logic for replies.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">© <span id="yr"></span> TalkBot • Tone-Aware Demo</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
